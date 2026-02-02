@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Password Strength Analyzer</title>
+    <style>
+    #strengthText {
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    .weak {
+        color: red;
+    }
+
+    .medium {
+        color: orange;
+    }
+
+    .strong {
+        color: green;
+    }
+</style>
+
+</head>
+<body>
+
+    <h1>Password Strength Analyzer</h1>
+
+    <input type="password" id="passwordInput" placeholder="Enter password">
+
+    <p id="strengthText">Strength: </p>
+<script>
+    const passwordInput = document.getElementById("passwordInput");
+    const strengthText = document.getElementById("strengthText");
+
+    passwordInput.addEventListener("input", function () {
+        const password = passwordInput.value;
+        let strength = 0;
+
+        // ✅ Strength rules
+        if (password.length >= 8) strength++;
+        if (/[A-Z]/.test(password)) strength++;
+        if (/[a-z]/.test(password)) strength++;
+        if (/[0-9]/.test(password)) strength++;
+        if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+        strengthText.className = "";
+
+        if (password.length === 0) {
+            strengthText.textContent = "Strength:";
+        } else if (strength <= 2) {
+            strengthText.textContent = "Strength: Weak";
+            strengthText.classList.add("weak");
+        } else if (strength === 3 || strength === 4) {
+            strengthText.textContent = "Strength: Medium";
+            strengthText.classList.add("medium");
+        } else {
+            strengthText.textContent = "Strength: Strong";
+            strengthText.classList.add("strong");
+        }
+    });
+</script>
+
+
+</body>
+</html>
